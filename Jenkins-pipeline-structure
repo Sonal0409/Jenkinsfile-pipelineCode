@@ -1,0 +1,102 @@
+pipleine -> set of tasks executed one after the other 
+In Jenkins to create a pipeline we have to write code 
+Code is written using Declarative pipeline syntax 
+This Synatx is groovy based 
+It is very simple to read and  write 
+Synatx :
+key 'value'
+key - 99% times given by the tool
+value - user can give 
+- there is a pipeline synatx generator tool in built in jenkins - that generates pipeline code based on the input we give
+
+
+pipeline{
+// all the pipeline code is written inside this block
+
+agent {
+    // a mandatory section
+    // agent == VM where we have to run the pipeline
+    // the agent will be given as 'any' - if we want to run the pipeline on same server as jenkins
+
+    label 'win_server' && 'dev_server'
+}
+
+tools{
+    // this is not mandatory
+    // optional
+    maven 'mymaven'
+}
+
+parameters{
+    // OPTIONAL BLOCK
+    // runtime variable
+  // add variables whose values can be changed build time
+  branch 'dev'
+}
+environment{
+  // OPTIONAL BLOCK
+  // add variables whose values are provided and variables can be used by all stages
+  app_name = 'mydemo"
+}
+stages{
+    // it is a mandatory block
+    // in this block we write jobs to be executed
+  stage('Job1'){
+    // it is a mandatory block
+    // a stage is the automation tasks to be executed
+    steps{
+        // task/command to be executed
+    }
+  }
+  stage('Job2'){
+    steps{
+        // commands
+    }
+
+  }
+  stage('Job3'){
+    steps{
+
+    }
+    post{
+        always{
+            // command 
+        }
+        success{
+            command
+        }
+        failure{
+            command
+        }
+    }
+  }
+
+}
+post{
+    // after all the stage has been executed
+    // post that run the below command
+    always{
+        //run command
+    }
+    success{
+            command
+        }
+        failure{
+            command
+        }
+}
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
