@@ -13,11 +13,7 @@ stages{
         git 'https://github.com/Sonal0409/DevOpsCodeDemo.git'
       }
    } 
-   stage('Compile Code'){
-    steps{
-        sh 'mvn compile'
-    }
-   }
+  
     stage('Review Code'){
     steps{
         sh 'mvn pmd:pmd'
@@ -31,20 +27,16 @@ stages{
         }
     }
    }
-    stage('Test Code'){
-    steps{
-        sh 'mvn test'
-    }
-   }
+    
     stage('Build Code'){
     steps{
-        sh 'mvn package'
+        sh 'mvn package' // compile+test+package
     }
    }
 }
 post{
     always{
-        echo "pipeline to build java code completed"
+        echo "pipeline to build java code completed.."
         echo "Artifact is present in workspace/target folder"
     }
 }
